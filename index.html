@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Скиллы AG">
+<meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Скиллы AG — Шпаргалка</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-soft: #eef2f8;
+    --text: #111827;
+    --muted: #526075;
+    --border: #dfe5f0;
+    --shadow: 0 2px 10px rgba(17, 24, 39, 0.06);
+    --c-ideas: #6d28d9;
+    --c-ideas-bg: #f3ecff;
+    --c-biz: #0f766e;
+    --c-biz-bg: #e6f7f5;
+    --c-life: #c2410c;
+    --c-life-bg: #fff1e8;
+    --c-mem: #1d4ed8;
+    --c-mem-bg: #eaf1ff;
+    --c-sys: #475569;
+    --c-sys-bg: #eef2f6;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b0f17;
+      --surface: #141b28;
+      --surface-soft: #1b2436;
+      --text: #f3f6fb;
+      --muted: #9aa7bd;
+      --border: #253147;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      --c-ideas: #c4b5fd;
+      --c-ideas-bg: #261b47;
+      --c-biz: #5eead4;
+      --c-biz-bg: #113233;
+      --c-life: #fdba74;
+      --c-life-bg: #3b2114;
+      --c-mem: #93c5fd;
+      --c-mem-bg: #172748;
+      --c-sys: #cbd5e1;
+      --c-sys-bg: #222d3f;
+      --ok: #86efac;
+      --ok-bg: #143622;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b0f17;
+    --surface: #141b28;
+    --surface-soft: #1b2436;
+    --text: #f3f6fb;
+    --muted: #9aa7bd;
+    --border: #253147;
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    --c-ideas: #c4b5fd;
+    --c-ideas-bg: #261b47;
+    --c-biz: #5eead4;
+    --c-biz-bg: #113233;
+    --c-life: #fdba74;
+    --c-life-bg: #3b2114;
+    --c-mem: #93c5fd;
+    --c-mem-bg: #172748;
+    --c-sys: #cbd5e1;
+    --c-sys-bg: #222d3f;
+    --ok: #86efac;
+    --ok-bg: #143622;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: contain;
+  }
+  .wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: calc(12px + env(safe-area-inset-top)) 14px calc(38px + env(safe-area-inset-bottom));
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #1e293b 0%, #312e81 55%, #0f766e 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 16px 16px 15px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .hero-sub {
+    margin: 5px 0 0;
+    font-size: 13px;
+    opacity: 0.9;
+  }
+  .theme-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    background: rgba(255,255,255,0.16);
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .pill.offline-ok {
+    background: rgba(34, 197, 94, 0.28);
+    color: #dcfce7;
+  }
+
+  .chains {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 13px 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .chains-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .chain-row {
+    font-size: 13.5px;
+    padding: 6px 0;
+    border-top: 1px solid var(--border);
+  }
+  .chain-row:first-of-type { border-top: none; padding-top: 2px; }
+  .chain-row strong { display: block; font-size: 13px; margin-bottom: 2px; }
+  .chain-row code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--surface-soft);
+    padding: 2px 5px;
+    border-radius: 6px;
+    color: var(--text);
+  }
+
+  .controls {
+    position: sticky;
+    top: env(safe-area-inset-top);
+    z-index: 20;
+    background: var(--bg);
+    padding: 8px 0 10px;
+    margin-bottom: 4px;
+  }
+  .search-box {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 13px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 16px;
+    outline: none;
+    box-shadow: var(--shadow);
+  }
+  .search-box:focus { border-color: #6366f1; }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 9px 0 2px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .tab.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 18px 2px 8px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--border);
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .sec-count {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 13px 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .cmd-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cmd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 15.5px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 9px;
+  }
+  .cat-ideas .cmd { color: var(--c-ideas); background: var(--c-ideas-bg); }
+  .cat-biz   .cmd { color: var(--c-biz);   background: var(--c-biz-bg); }
+  .cat-life  .cmd { color: var(--c-life);  background: var(--c-life-bg); }
+  .cat-mem   .cmd { color: var(--c-mem);   background: var(--c-mem-bg); }
+  .cat-sys   .cmd { color: var(--c-sys);   background: var(--c-sys-bg); }
+
+  .badge-built {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    background: var(--surface-soft);
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+  .copy-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .copy-btn.copied {
+    background: var(--ok-bg);
+    color: var(--ok);
+    border-color: var(--ok);
+  }
+  .role {
+    font-size: 14.5px;
+    font-weight: 700;
+    margin: 0 0 5px;
+  }
+  .when {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .when b { color: var(--text); }
+  .when code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    background: var(--surface-soft);
+    padding: 1px 4px;
+    border-radius: 5px;
+    color: var(--text);
+  }
+  .examples {
+    background: var(--surface-soft);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .examples .ex-lbl {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .examples code {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    color: var(--text);
+    margin-top: 3px;
+    word-break: break-word;
+  }
+  .note-box {
+    margin-top: 16px;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .note-box b { color: var(--text); }
+  .note-box code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    background: var(--surface-soft);
+    padding: 1px 4px;
+    border-radius: 5px;
+    color: var(--text);
+  }
+  .empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 28px 12px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>Скиллы AG · Шпаргалка</h1>
+        <p class="hero-sub">Нажми «/» в любом чате и введи команду</p>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button">🌙 Тема</button>
+    </div>
+    <div class="hero-stats">
+      <span class="pill">Daily Toolkit v2.1 · 19 скиллов</span>
+      <span class="pill">+ 8 встроенных</span>
+      <span class="pill" id="offlinePill">⏳ Кэш...</span>
+    </div>
+  </header>
+
+  <section class="chains">
+    <div class="chains-title">⚡ Главные связки (на автомате)</div>
+    <div class="chain-row">
+      <strong>Сырая идея → Готовый проект</strong>
+      <code>/forge</code> → <code>/grill-me</code> → <code>/red-team</code> → <code>/boost</code> → <code>/goal</code>
+    </div>
+    <div class="chain-row">
+      <strong>Длинный чат (не потерять память)</strong>
+      <code>/handoff light</code> → <code>/compact</code> → <code>/memory</code> · 1 тему в новый чат: <code>/branch</code>
+    </div>
+    <div class="chain-row">
+      <strong>Скорая помощь в любой момент</strong>
+      Не понял термины: <code>/help-me</code> · Упало / 0 заявок: <code>/diagnose</code> · Чужая критика: <code>/arbiter</code>
+    </div>
+  </section>
+
+  <div class="controls">
+    <input class="search-box" id="search" type="search" placeholder="🔍 Поиск: врач, видео, идея, критика, налоги, купить..." autocomplete="off">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="all" type="button">Все (27)</button>
+      <button class="tab" data-cat="ideas" type="button">💡 Идеи и код</button>
+      <button class="tab" data-cat="biz" type="button">💼 Бизнес и деньги</button>
+      <button class="tab" data-cat="life" type="button">🏠 Семья и быт</button>
+      <button class="tab" data-cat="mem" type="button">🧠 Память и чаты</button>
+      <button class="tab" data-cat="sys" type="button">🛠️ Система</button>
+    </div>
+  </div>
+
+  <main id="list">
+
+    <div class="sec-head" data-sec="ideas">
+      <h2>💡 Идеи, стратегия, аудит и код</h2>
+      <span class="sec-count">9 команд</span>
+    </div>
+
+    <article class="card cat-ideas" data-cat="ideas" data-tags="идея с нуля интернет форумы youtube ютуб reddit habr провалы исследование концепт кузница">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/forge</span></div>
+        <button class="copy-btn" data-copy="/forge " type="button">Копировать</button>
+      </div>
+      <p class="role">Кузница идей — поднять сырую идею почти с нуля</p>
+      <p class="when"><b>Когда:</b> есть сырая искра (1–3 фразы), и нужно неспешно прочесать весь интернет (форумы, статьи, чужие провалы, YouTube-субтитры, смежные отрасли) и получить 3 сильных концепта + живое досье.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/forge Хочу сделать сервис или бота для ...</code>
+        <code>/forge quick &lt;идея&gt; — быстрый срез</code>
+        <code>/forge continue &lt;досье&gt; — копать глубже</code>
+      </div>
+    </article>
+
+    <article class="card cat-ideas" data-cat="ideas" data-tags="опрос интервью тз вопросы развилки детали спецификация">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/grill-me</span><span class="badge-built">встроенная</span></div>
+        <button class="copy-btn" data-copy="/grill-me " type="button">Копировать</button>
+      </div>
+      <p class="role">Жёсткое интервью — дожать уже понятную идею до ТЗ</p>
+      <p class="when"><b>Когда:</b> суть уже ясна (например, после <code>/forge</code>), но есть пробелы и развилки. Чат задаст точные вопросы пачками, чтобы убрать все догадки до начала работы.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/grill-me Дожми детали этой идеи и собери ТЗ</code>
+      </div>
+    </article>
+
+    <article class="card cat-ideas" data-cat="ideas" data-tags="глубоко подумать сложная задача архитектура код ревью субагент">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/boost</span><span class="badge-built">встроенная</span></div>
+        <button class="copy-btn" data-copy="/boost " type="button">Копировать</button>
+      </div>
+      <p class="role">Турбо-режим глубокого мышления и перепроверки</p>
+      <p class="when"><b>Когда:</b> сложная задача, код, рефакторинг или масштабное исследование — запускает глубокую проработку с проверкой себя на ошибки и регрессии.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/boost Спроектируй и собери этот модуль без ошибок</code>
+      </div>
+    </article>
+
+    <article class="card cat-ideas" data-cat="ideas" data-tags="план пошагово утвердить шаги перед кодом">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/plan</span><span class="badge-built">встроенная</span></div>
+        <button class="copy-btn" data-copy="/plan " type="button">Копировать</button>
+      </div>
+      <p class="role">Пошаговый план на утверждение до начала правок</p>
+      <p class="when"><b>Когда:</b> хочешь сначала увидеть чёткий план по шагам, одобрить его глазами и только потом разрешить агенту менять файлы.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/plan Составь пошаговый план переделки страницы</code>
+      </div>
+    </article>
+
+    <article class="card cat-ideas" data-cat="ideas" data-tags="автономно до конца цель долгая задача на ночь">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/goal</span><span class="badge-built">встроенная</span></div>
+        <button class="copy-btn" data-copy="/goal " type="button">Копировать</button>
+      </div>
+      <p class="role">Довести утверждённый план до 100% результата</p>
+      <p class="when"><b>Когда:</b> план уже вылизан, и нужно, чтобы агент не бросал на полпути, а тщательно дожал сборку, тесты и проверки до полного выполнения.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/goal Реализуй этап 1 по плану и проверь все тесты</code>
+      </div>
+    </article>
+
+    <article class="card cat-ideas" data-cat="ideas" data-tags="проверить план риски дыры сломается откат pre-mortem критика свой">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/red-team</span></div>
+        <button class="copy-btn" data-copy="/red-team " type="button">Копировать</button>
+      </div>
+      <p class="role">«Красная команда» — найти дыры в СВОЁМ плане до запуска</p>
+      <p class="when"><b>Когда:</b> перед важным решением, скриптом, правкой рекламы, роутера или крупным шагом. Отключает поддакивание, отделяет факты от догадок, ищет как план провалится и готовит 1-минутный откат.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/red-team Проверь наш план на скрытые дыры и риски</code>
+      </div>
+    </article>
+
+    <article class="card cat-ideas" data-cat="ideas" data-tags="чужой аудит критика no-go спор два мнения синтез судья проверка">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/arbiter</span></div>
+        <button class="copy-btn" data-copy="/arbiter " type="button">Копировать</button>
+      </div>
+      <p class="role">Судья с рулеткой — разбор ЧУЖОЙ критики и 2 мнений</p>
+      <p class="when"><b>Когда:</b> ты принёс внешний аудит, вердикт «всё плохо / NO-GO» или два спорящих отчёта. Проверяет каждый пункт по живым файлам, отсеивает панику и даёт готовый ответ с доказательствами для 2-го круга.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/arbiter &lt;вставляешь текст чужого аудита&gt;</code>
+        <code>/arbiter синтез &lt;два разных варианта/отчёта&gt;</code>
+      </div>
+    </article>
+
+    <article class="card cat-ideas" data-cat="ideas" data-tags="совет мудрецов спор перспективы стратегия развилка решение">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/council</span></div>
+        <button class="copy-btn" data-copy="/council " type="button">Копировать</button>
+      </div>
+      <p class="role">Совет умов — посмотреть на сложную развилку с разных сторон</p>
+      <p class="when"><b>Когда:</b> высокая цена ошибки или спорная стратегия (бизнес, трейдинг, архитектура, жизнь) и хочется устроить честный спор 2–3 сильных точек зрения.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/council --duo Стоит ли менять стратегию сейчас?</code>
+        <code>/council --triad Выбор архитектуры на год вперёд</code>
+      </div>
+    </article>
+
+    <article class="card cat-ideas" data-cat="ideas" data-tags="не работает сломалось упало 0 заявок 0 сделок vpn роутер тв директ причина">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/diagnose</span></div>
+        <button class="copy-btn" data-copy="/diagnose " type="button">Копировать</button>
+      </div>
+      <p class="role">Автомеханик со сканером — найти 1 истинную поломку</p>
+      <p class="when"><b>Когда:</b> в рекламе «0 заявок», в боте «0 сделок», лёг VPN, роутер, ТВ или ПК. Запрещает крутить 5 ручек наугад: проверяет всю цепочку по шагам, находит 1 причину (и даёт 30-сек обход, если горит прямо сейчас).</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/diagnose В рекламе 3 дня 0 заявок, найди причину</code>
+        <code>/diagnose Упал VPN на роутере, срочно!</code>
+      </div>
+    </article>
+
+    <div class="sec-head" data-sec="biz">
+      <h2>💼 Бизнес, деньги, клиенты и разведка</h2>
+      <span class="sec-count">4 команды</span>
+    </div>
+
+    <article class="card cat-biz" data-cat="biz" data-tags="деньги посчитать маржа прибыль окупаемость кредит ипотека вклад бюджет экономика python">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/calc</span></div>
+        <button class="copy-btn" data-copy="/calc " type="button">Копировать</button>
+      </div>
+      <p class="role">Честный калькулятор денег (считает через Python, 0 ошибок)</p>
+      <p class="when"><b>Когда:</b> надо посчитать реальную прибыль, окупаемость рекламы, риск просадки, ипотеку vs вклад или бюджет ремонта. Сам вытащит скрытые расходы (налоги, бензин, расходники, комиссии), даст 3 сценария и точку нуля.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/calc Посчитай чистую прибыль с заказа с учётом всех трат</code>
+        <code>/calc Что выгоднее: досрочка ипотеки или вклад 18%?</code>
+      </div>
+    </article>
+
+    <article class="card cat-biz" data-cat="biz" data-tags="конкуренты рынок отзывы сайт цены реклама авито яндекс карты бизнес">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/scout</span></div>
+        <button class="copy-btn" data-copy="/scout " type="button">Копировать</button>
+      </div>
+      <p class="role">Разведчик конкурентов и дыр в их отзывах</p>
+      <p class="when"><b>Когда:</b> нужно изучить живых конкурентов бизнеса (сайты, офферы, цены, на что жалуются их клиенты) и получить 3 конкретных хода, как забирать их клиентов без снижения цены.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/scout Разбери топ-5 конкурентов в нише и их слабые места</code>
+      </div>
+    </article>
+
+    <article class="card cat-biz" data-cat="biz" data-tags="переговоры клиент отзыв скидка возврат банк ozon wb спор жалоба ответ переписка">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/diplomat</span></div>
+        <button class="copy-btn" data-copy="/diplomat " type="button">Копировать</button>
+      </div>
+      <p class="role">Переговорщик — сильные живые ответы без канцелярита</p>
+      <p class="when"><b>Когда:</b> клиент давит на скидку, прилетел негативный отзыв, банк/маркетплейс отказывает в возврате или хамит подрядчик. Вскрывает манипуляции, даёт 3 живых ответа (Мягкий / Твёрдый / Жёсткий) и прогноз 2-го хода.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/diplomat Клиент просит скидку 30%, вот скрин переписки</code>
+        <code>/diplomat Ответь красиво на несправедливый отзыв 1★</code>
+      </div>
+    </article>
+
+    <article class="card cat-biz" data-cat="biz" data-tags="график таблица схема виджет дашборд визуально сравнение">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/generative_ui</span><span class="badge-built">встроенная</span></div>
+        <button class="copy-btn" data-copy="/generative_ui " type="button">Копировать</button>
+      </div>
+      <p class="role">Интерактивные графики, таблицы и схемы прямо в чате</p>
+      <p class="when"><b>Когда:</b> в ответе много цифр, сравнений, динамики показателей или сложная схема — рисует наглядный кликабельный виджет прямо внутри диалога.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/generative_ui Собери наглядный график и калькулятор</code>
+      </div>
+    </article>
+
+    <div class="sec-head" data-sec="life">
+      <h2>🏠 Семья, покупки и понятный язык</h2>
+      <span class="sec-count">4 команды</span>
+    </div>
+
+    <article class="card cat-life" data-cat="life" data-tags="простыми словами не понял термины жаргон примеры объясни разжуй выбор схема">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/help-me</span></div>
+        <button class="copy-btn" data-copy="/help-me" type="button">Копировать</button>
+      </div>
+      <p class="role">Переводчик со сложного на 100% понятный (с примерами из жизни)</p>
+      <p class="when"><b>Когда:</b> чат накидал научных, айтишных, торговых или медицинских терминов и стало мутно. Мгновенно переводит по методу Фейнмана — без детского сада и без потери важных цифр и рисков.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/help-me — перевести последний ответ с лёту</code>
+        <code>/help-me выбор — сравнить варианты по-человечески</code>
+        <code>/help-me режим — держать простой язык до конца темы</code>
+      </div>
+    </article>
+
+    <article class="card cat-life" data-cat="life" data-tags="документ а4 печать принтер закон рф налоги пособия вычет заявление претензия доверенность word excel">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/paper</span></div>
+        <button class="copy-btn" data-copy="/paper " type="button">Копировать</button>
+      </div>
+      <p class="role">Юрист по РФ + печатные документы A4 / Word / Excel</p>
+      <p class="when"><b>Когда:</b> нужно проверить свежие законы, налоги или пособия РФ, написать официальное заявление/претензию/доверенность и сразу получить аккуратный файл A4 или <code>.docx/.xlsx</code> под домашний принтер + блок «Анти-футбол».</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/paper Проверь налоговый вычет и сделай заявление A4</code>
+        <code>/paper Собери таблицу расходов в Excel (.xlsx)</code>
+      </div>
+    </article>
+
+    <article class="card cat-life" data-cat="life" data-tags="купить выбор техника телевизор принтер мфу телефон тур продавец ozon wb dns авито пвз youtube">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/pick</span></div>
+        <button class="copy-btn" data-copy="/pick " type="button">Копировать</button>
+      </div>
+      <p class="role">Неподкупный друг-эксперт по покупкам и продавцам</p>
+      <p class="when"><b>Когда:</b> выбираешь технику, гаджет, МФУ, ТВ, товар для дома или тур. Отсеивает маркетинг, копает «болячки» на форумах и в субтитрах YouTube, считает расходники на 3 года, проверяет продавца и даёт чек-лист для ПВЗ.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/pick Подбери МФУ домой до 15 000 ₽ с дешёвым тонером</code>
+        <code>/pick Проверь этого продавца на Ozon на подделку</code>
+      </div>
+    </article>
+
+    <article class="card cat-life" data-cat="life" data-tags="врач прием поликлиника анализы банк мфц автосервис встреча шпаргалка вопросы">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/visit</span></div>
+        <button class="copy-btn" data-copy="/visit " type="button">Копировать</button>
+      </div>
+      <p class="role">Шпаргалка в карман на 1 экран перед визитом</p>
+      <p class="when"><b>Когда:</b> завтра к врачу, в банк, МФЦ, автосервис или на важную встречу. Выжимает из истории текущего чата 30-сек справку для специалиста, Топ-5 острых вопросов и тревожные звоночки (строго без смешивания контуров).</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/visit Собери шпаргалку на завтра к врачу</code>
+        <code>/visit Сделай версию на 1 лист A4 для печати</code>
+      </div>
+    </article>
+
+    <div class="sec-head" data-sec="mem">
+      <h2>🧠 Память, перенос тем, проекты и бэкапы</h2>
+      <span class="sec-count">6 команд</span>
+    </div>
+
+    <article class="card cat-mem" data-cat="mem" data-tags="выдернуть тему новый чат отпочковать разделить перенести контекст ветка">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/branch</span></div>
+        <button class="copy-btn" data-copy="/branch " type="button">Копировать</button>
+      </div>
+      <p class="role">Выдернуть 1 тему из многотемного чата в новый чистый чат</p>
+      <p class="when"><b>Когда:</b> в одном чате обсуждали 5 разных вещей и пора перенести одну тему в отдельный чат со всей её историей с Turn #1 (даже после <code>/compact</code>), без шума соседних тем и без секретов.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/branch --list — показать список всех тем чата</code>
+        <code>/branch &lt;тема&gt; — показать превью и спросить «давай»</code>
+        <code>/branch --go &lt;тема&gt; — сразу создать новый чат</code>
+      </div>
+    </article>
+
+    <article class="card cat-mem" data-cat="mem" data-tags="память забыл вспомнить конспект история найти в чате после компакт">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/memory</span></div>
+        <button class="copy-btn" data-copy="/memory" type="button">Копировать</button>
+      </div>
+      <p class="role">Долговременная память текущего чата (ПОСЛЕ /compact)</p>
+      <p class="when"><b>Когда:</b> чат стал очень длинным или было несколько сжатий и детали из начала начали забываться. Обновляет «железную память» чата прямо из полного локального лога.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/memory — обновить и подгрузить память чата</code>
+        <code>/memory find &lt;слово&gt; — точечный поиск без расхода памяти</code>
+        <code>/memory refresh — пересобрать память с 1-го сообщения</code>
+      </div>
+    </article>
+
+    <article class="card cat-mem" data-cat="mem" data-tags="эстафета якорь перед компакт переезд новый чат итог сессии">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/handoff</span></div>
+        <button class="copy-btn" data-copy="/handoff light" type="button">Копировать</button>
+      </div>
+      <p class="role">Якорь сохранения (ДО /compact) или полная эстафета</p>
+      <p class="when"><b>Когда:</b> контекст дорос до 40–50% и пора сжимать чат (всегда сначала <code>/handoff light</code>, и только потом <code>/compact</code>!), либо ты закрываешь этап и переезжаешь в новый чат целиком.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/handoff light — 10-строчный якорь + фокус для /compact</code>
+        <code>/handoff — полная эстафета со сверкой файлов и Git</code>
+      </div>
+    </article>
+
+    <article class="card cat-mem" data-cat="mem" data-tags="сжать контекст освободить память длинный чат тормозит">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/compact</span><span class="badge-built">встроенная</span></div>
+        <button class="copy-btn" data-copy="/compact " type="button">Копировать</button>
+      </div>
+      <p class="role">Сжать длинный чат, чтобы освободить контекст и квоту</p>
+      <p class="when"><b>Когда:</b> чат стал тяжёлым. <b>Золотое правило:</b> не жми всухую — сначала сделай <code>/handoff light</code>, скопируй выданный фокус и вставь сразу после <code>/compact</code>.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/compact &lt;вставь строку фокуса из /handoff light&gt;</code>
+      </div>
+    </article>
+
+    <article class="card cat-mem" data-cat="mem" data-tags="проекты портфель переключиться где остановились список">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/project</span></div>
+        <button class="copy-btn" data-copy="/project " type="button">Копировать</button>
+      </div>
+      <p class="role">Дашборд всех твоих проектов и быстрый вход в любой</p>
+      <p class="when"><b>Когда:</b> хочешь увидеть карту всего портфеля проектов или быстро вспомнить, где остановились и какие правила действуют в конкретном проекте.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/project — общий обзор портфеля</code>
+        <code>/project &lt;имя&gt; — быстрый вход в нужный проект</code>
+      </div>
+    </article>
+
+    <article class="card cat-mem" data-cat="mem" data-tags="бэкап ковчег сохранить все чаты архив страховка">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/backup-chats</span></div>
+        <button class="copy-btn" data-copy="/backup-chats fast" type="button">Копировать</button>
+      </div>
+      <p class="role">Локальный «Ковчег» — бэкап всех чатов и настроек</p>
+      <p class="when"><b>Когда:</b> закрыт крупный этап, обновили скиллы или предстоит рискованный эксперимент (еженедельный авто-бэкап работает сам по расписанию).</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/backup-chats fast — мгновенный снимок (3–5 сек, 0 токенов)</code>
+        <code>/backup-chats — полный бэкап + ИИ-паспорта всех чатов</code>
+      </div>
+    </article>
+
+    <div class="sec-head" data-sec="sys">
+      <h2>🛠️ Наставник, безопасность и автоматизации</h2>
+      <span class="sec-count">4 команды</span>
+    </div>
+
+    <article class="card cat-sys" data-cat="sys" data-tags="наставник бро инструктор антигравити квота модели как настроить вопрос">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/bro</span></div>
+        <button class="copy-btn" data-copy="/bro " type="button">Копировать</button>
+      </div>
+      <p class="role">Персональный наставник по самому Antigravity</p>
+      <p class="when"><b>Когда:</b> есть вопрос по фичам Antigravity, экономии квоты, выбору моделей (<code>Neon</code> vs <code>Hydrogen</code>), правилам, скиллам, плагинам или безопасности.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/bro Какую модель лучше выбрать под эту задачу?</code>
+      </div>
+    </article>
+
+    <article class="card cat-sys" data-cat="sys" data-tags="проверить чужой скилл github безопасность аудит правил тормозит диета">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/audit-rules</span></div>
+        <button class="copy-btn" data-copy="/audit-rules " type="button">Копировать</button>
+      </div>
+      <p class="role">Аудитор правил и проверка чужих скиллов/MCP с GitHub</p>
+      <p class="when"><b>Когда:</b> ты нашёл чужой скилл или MCP в интернете (проверит на кражу <code>.env</code> и скрытые команды ДО установки) или кажется, что свои правила стали конфликтовать и тормозить.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/audit-rules Проверь этот чужой SKILL.md перед установкой</code>
+      </div>
+    </article>
+
+    <article class="card cat-sys" data-cat="sys" data-tags="расписание регулярно каждый день утро понедельник крон автоматизация">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/automation</span><span class="badge-built">встроенная</span></div>
+        <button class="copy-btn" data-copy="/automation " type="button">Копировать</button>
+      </div>
+      <p class="role">Фоновые задачи по расписанию (автопилот)</p>
+      <p class="when"><b>Когда:</b> задача повторяется регулярно (каждое утро, раз в неделю) и ты хочешь, чтобы агент запускал её сам и присылал сводку.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/automation Каждый понедельник в 9:00 присылай сводку...</code>
+      </div>
+    </article>
+
+    <article class="card cat-sys" data-cat="sys" data-tags="браузер сайт открыть кликнуть посмотреть страницу интерфейс">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/browser</span><span class="badge-built">встроенная</span></div>
+        <button class="copy-btn" data-copy="/browser " type="button">Копировать</button>
+      </div>
+      <p class="role">Открыть живой сайт в Chrome и поработать руками в интерфейсе</p>
+      <p class="when"><b>Когда:</b> нужно посмотреть живую страницу, кликнуть кнопки, проверить вёрстку сайта или пройти многошаговый интерфейс, который не открывается просто текстом.</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/browser Открой сайт и проверь как выглядит с мобилки</code>
+      </div>
+    </article>
+
+    <div class="empty" id="empty">Ничего не найдено — попробуй другое слово (например: <b>врач</b>, <b>деньги</b>, <b>идея</b>, <b>видео</b>)</div>
+
+    <section class="note-box">
+      <b>💡 Полезные мелочи на заметку:</b><br>
+      • <b>Экономия квоты:</b> в бытовых, текстовых и простых чатах переключай модель на <b>Hydrogen Medium</b> — флагман <b>Neon</b> береги для кода, стратегий и сложного анализа.<br>
+      • <b>Ещё 3 редкие встроенные команды:</b> <code>/learn</code> (закрепить исправление навсегда), <code>/plugin</code> (управление плагинами), <code>/theme</code> (цвета и обои интерфейса).<br>
+      • <b>Гибридный автопилот:</b> чаты сами подсказывают нужный скилл в строке <code>→ Следующий ход:</code> — тебе не обязательно зубрить весь список.
+    </section>
+  </main>
+</div>
+
+<script>
+  const searchEl = document.getElementById('search');
+  const tabsEl = document.getElementById('tabs');
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const secs = Array.from(document.querySelectorAll('.sec-head'));
+  const emptyEl = document.getElementById('empty');
+  const offlinePill = document.getElementById('offlinePill');
+  let activeCat = 'all';
+
+  function applyFilter() {
+    const q = (searchEl.value || '').trim().toLowerCase();
+    let visible = 0;
+    const secVisible = {};
+    cards.forEach(c => {
+      const cat = c.dataset.cat;
+      const matchCat = activeCat === 'all' || cat === activeCat;
+      const hay = (c.textContent + ' ' + (c.dataset.tags || '')).toLowerCase();
+      const matchQ = !q || hay.includes(q);
+      const show = matchCat && matchQ;
+      c.style.display = show ? '' : 'none';
+      if (show) {
+        visible++;
+        secVisible[cat] = (secVisible[cat] || 0) + 1;
+      }
+    });
+    secs.forEach(s => {
+      const cat = s.dataset.sec;
+      s.style.display = secVisible[cat] ? '' : 'none';
+    });
+    emptyEl.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  searchEl.addEventListener('input', applyFilter);
+  tabsEl.addEventListener('click', e => {
+    const btn = e.target.closest('.tab');
+    if (!btn) return;
+    tabsEl.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
+    applyFilter();
+  });
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.copy-btn');
+    if (!btn) return;
+    const text = btn.dataset.copy;
+    const done = () => {
+      const old = btn.textContent;
+      btn.textContent = '✓ Готово';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = old; btn.classList.remove('copied'); }, 1200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  });
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(ta);
+    cb();
+  }
+
+  const themeBtn = document.getElementById('themeBtn');
+  function setTheme(mode) {
+    document.documentElement.setAttribute('data-theme', mode);
+    try { localStorage.setItem('ag_skills_theme', mode); } catch (_) {}
+    themeBtn.textContent = mode === 'dark' ? '☀️ Светлая' : '🌙 Тёмная';
+  }
+  try {
+    const saved = localStorage.getItem('ag_skills_theme');
+    if (saved === 'dark' || saved === 'light') setTheme(saved);
+  } catch (_) {}
+  themeBtn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const next = cur ? (cur === 'dark' ? 'light' : 'dark') : (prefersDark ? 'light' : 'dark');
+    setTheme(next);
+  });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' })
+        .then(reg => {
+          const markReady = () => {
+            offlinePill.textContent = '✓ Оффлайн готов';
+            offlinePill.classList.add('offline-ok');
+          };
+          if (reg.active) markReady();
+          navigator.serviceWorker.ready.then(markReady);
+        })
+        .catch(() => {
+          offlinePill.textContent = 'Тариф 1×';
+        });
+    });
+  } else {
+    offlinePill.textContent = 'Тариф 1×';
+  }
+</script>
+</body>
+</html>

@@ -32,6 +32,18 @@
     --c-mem-bg: #eaf1ff;
     --c-sys: #475569;
     --c-sys-bg: #eef2f6;
+    --c-modes: #b45309;
+    --c-modes-bg: #fef3c7;
+    --m-low: #15803d;
+    --m-low-bg: #dcfce7;
+    --m-med: #1d4ed8;
+    --m-med-bg: #dbeafe;
+    --m-high: #b45309;
+    --m-high-bg: #fef3c7;
+    --m-extra: #b91c1c;
+    --m-extra-bg: #fee2e2;
+    --m-orch: #6d28d9;
+    --m-orch-bg: #ede9fe;
     --ok: #15803d;
     --ok-bg: #dcfce7;
   }
@@ -54,6 +66,18 @@
       --c-mem-bg: #172748;
       --c-sys: #cbd5e1;
       --c-sys-bg: #222d3f;
+      --c-modes: #fcd34d;
+      --c-modes-bg: #3b2a10;
+      --m-low: #86efac;
+      --m-low-bg: #143622;
+      --m-med: #93c5fd;
+      --m-med-bg: #172a4f;
+      --m-high: #fcd34d;
+      --m-high-bg: #3b2a10;
+      --m-extra: #fca5a5;
+      --m-extra-bg: #45161c;
+      --m-orch: #c4b5fd;
+      --m-orch-bg: #261b47;
       --ok: #86efac;
       --ok-bg: #143622;
     }
@@ -76,6 +100,18 @@
     --c-mem-bg: #172748;
     --c-sys: #cbd5e1;
     --c-sys-bg: #222d3f;
+    --c-modes: #fcd34d;
+    --c-modes-bg: #3b2a10;
+    --m-low: #86efac;
+    --m-low-bg: #143622;
+    --m-med: #93c5fd;
+    --m-med-bg: #172a4f;
+    --m-high: #fcd34d;
+    --m-high-bg: #3b2a10;
+    --m-extra: #fca5a5;
+    --m-extra-bg: #45161c;
+    --m-orch: #c4b5fd;
+    --m-orch-bg: #261b47;
     --ok: #86efac;
     --ok-bg: #143622;
   }
@@ -287,6 +323,21 @@
   .cat-life  .cmd { color: var(--c-life);  background: var(--c-life-bg); }
   .cat-mem   .cmd { color: var(--c-mem);   background: var(--c-mem-bg); }
   .cat-sys   .cmd { color: var(--c-sys);   background: var(--c-sys-bg); }
+  .cat-modes .cmd { color: var(--c-modes); background: var(--c-modes-bg); }
+  .tier-low   .cmd { color: var(--m-low);   background: var(--m-low-bg); }
+  .tier-med   .cmd { color: var(--m-med);   background: var(--m-med-bg); }
+  .tier-high  .cmd { color: var(--m-high);  background: var(--m-high-bg); }
+  .tier-extra .cmd { color: var(--m-extra); background: var(--m-extra-bg); }
+  .tier-orch  .cmd { color: var(--m-orch);  background: var(--m-orch-bg); }
+  .tier-share {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface-soft);
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
 
   .badge-built {
     font-size: 10.5px;
@@ -392,8 +443,9 @@
       <button class="theme-btn" id="themeBtn" type="button">🌙 Тема</button>
     </div>
     <div class="hero-stats">
-      <span class="pill">Daily Toolkit v2.1 · 19 скиллов</span>
+      <span class="pill">Daily Toolkit v2.2 · 20 скиллов</span>
       <span class="pill">+ 8 встроенных</span>
+      <span class="pill">Режимы Neon</span>
       <span class="pill" id="offlinePill">⏳ Кэш...</span>
     </div>
   </header>
@@ -410,14 +462,15 @@
     </div>
     <div class="chain-row">
       <strong>Скорая помощь в любой момент</strong>
-      Не понял термины: <code>/help-me</code> · Упало / 0 заявок: <code>/diagnose</code> · Чужая критика: <code>/arbiter</code>
+      Термины: <code>/help-me</code> · Своим голосом: <code>/voice</code> · Сбой: <code>/diagnose</code> · Критика: <code>/arbiter</code>
     </div>
   </section>
 
   <div class="controls">
-    <input class="search-box" id="search" type="search" placeholder="🔍 Поиск: врач, видео, идея, критика, налоги, купить..." autocomplete="off">
+    <input class="search-box" id="search" type="search" placeholder="🔍 Поиск: голос, neon, врач, идея, критика, купить..." autocomplete="off">
     <div class="tabs" id="tabs">
-      <button class="tab active" data-cat="all" type="button">Все (27)</button>
+      <button class="tab active" data-cat="all" type="button">Все</button>
+      <button class="tab" data-cat="modes" type="button">⚡ Режимы Neon</button>
       <button class="tab" data-cat="ideas" type="button">💡 Идеи и код</button>
       <button class="tab" data-cat="biz" type="button">💼 Бизнес и деньги</button>
       <button class="tab" data-cat="life" type="button">🏠 Семья и быт</button>
@@ -615,9 +668,25 @@
     </article>
 
     <div class="sec-head" data-sec="life">
-      <h2>🏠 Семья, покупки и понятный язык</h2>
-      <span class="sec-count">4 команды</span>
+      <h2>🏠 Семья, покупки, голос и понятный язык</h2>
+      <span class="sec-count">5 команд</span>
     </div>
+
+    <article class="card cat-life" data-cat="life" data-tags="голос стиль от моего имени моими словами переписать очеловечить анти-ии ии-стиль сообщение письмо отзыв пост авито мессенджер calibrate">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">/voice</span></div>
+        <button class="copy-btn" data-copy="/voice " type="button">Копировать</button>
+      </div>
+      <p class="role">Голосовой двойник — пишет точно как ты, 0% «ИИ-привкуса»</p>
+      <p class="when"><b>Когда:</b> нужно написать сообщение, письмо клиенту, отзыв, объявление или переписать «роботизированный» черновик в твоей живой манере (автовыбор регистра + 8-ступенчатый Анти-ИИ фильтр без длинных тире, штампов и канцелярита).</p>
+      <div class="examples">
+        <div class="ex-lbl">Как писать</div>
+        <code>/voice свой Напиши коротко, что завтра заеду после обеда</code>
+        <code>/voice дело Ответь клиенту спокойно по срокам без воды</code>
+        <code>/voice перепиши &lt;вставь текст, чтобы убрать ИИ-стиль&gt;</code>
+        <code>/voice calibrate — дообучить профиль на твоих примерах</code>
+      </div>
+    </article>
 
     <article class="card cat-life" data-cat="life" data-tags="простыми словами не понял термины жаргон примеры объясни разжуй выбор схема">
       <div class="card-top">
@@ -823,13 +892,86 @@
       </div>
     </article>
 
-    <div class="empty" id="empty">Ничего не найдено — попробуй другое слово (например: <b>врач</b>, <b>деньги</b>, <b>идея</b>, <b>видео</b>)</div>
+    <div class="sec-head" data-sec="modes">
+      <h2>⚡ Режимы размышления Neon и Orchestrator</h2>
+      <span class="sec-count">5 режимов</span>
+    </div>
+
+    <article class="card cat-modes tier-low" data-cat="modes" data-tags="neon low режим квота быстро простой быт рутина счетчики переписка экономия модель">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">Neon Low</span><span class="badge-built">быстрый</span></div>
+        <span class="tier-share">🟢 Быт и рутина</span>
+      </div>
+      <p class="role">Быстрый помощник — минимальный черновик, мгновенный ответ</p>
+      <p class="when"><b>Когда выбирать:</b> короткие вопросы, переписка и тексты (<code>/voice</code>, <code>/diplomat</code>), поиск файла, подсчёты по готовым формулам и шаблонам, рутинные команды (<code>/handoff</code>, <code>/memory</code>, <code>/backup-chats</code>).</p>
+      <div class="examples">
+        <div class="ex-lbl">Плюс</div>
+        <code>Тот же мозг Neon, отвечает за секунды и почти не тратит квоту (для совсем простых задач годится и Helium / Hydrogen)</code>
+      </div>
+    </article>
+
+    <article class="card cat-modes tier-med" data-cat="modes" data-tags="neon medium режим квота каждый день сайт верстка дизайн скрипты меню рецепты покупки семья">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">Neon Medium</span><span class="badge-built">~50% чатов</span></div>
+        <span class="tier-share">🔵 На каждый день</span>
+      </div>
+      <p class="role">Рабочая лошадка — лучший баланс ума, скорости и квоты</p>
+      <p class="when"><b>Когда выбирать:</b> вёрстка и дизайн сайтов, обычные правки кода, скрипты, планирование и рецепты, выбор покупок, разбор видео/документов и регулярное ведение личных/семейных контуров.</p>
+      <div class="examples">
+        <div class="ex-lbl">Почему не Extra</div>
+        <code>Не перемудривает, не изобретает сложные обходные костыли и работает в 2–3 раза бодрее при том же качестве</code>
+      </div>
+    </article>
+
+    <article class="card cat-modes tier-high" data-cat="modes" data-tags="neon high дефолт инженер архитектура отладка vpn реклама директ аудит red-team arbiter diagnose">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">Neon High</span><span class="badge-built">дефолт · ~35%</span></div>
+        <span class="tier-share">🟡 Главный инженер</span>
+      </div>
+      <p class="role">Глубокий системный анализ без «паралича от передумывания»</p>
+      <p class="when"><b>Когда выбирать:</b> сложная архитектура, отладка сетей/VPN и многофайловых багов, аналитика и аудит рекламы, сложные разборы анализов, создание скиллов/хуков, <code>/red-team</code>, <code>/arbiter</code> и <code>/diagnose</code>.</p>
+      <div class="examples">
+        <div class="ex-lbl">Правило</div>
+        <code>Золотой потолок для 90% серьёзной инженерной и аналитической работы</code>
+      </div>
+    </article>
+
+    <article class="card cat-modes tier-extra" data-cat="modes" data-tags="neon extra xhigh консилиум математика риск деньги стратегия баг тупик таймаут осторожно">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">Neon Extra</span><span class="badge-built">точечно · 5–10%</span></div>
+        <span class="tier-share">🔴 Хирург-консилиум</span>
+      </div>
+      <p class="role">Максимальная глубина — включать строго на 1–2 сложных хода</p>
+      <p class="when"><b>Когда реально нужен:</b> математика стратегий и поиск скрытых утечек, финальный аудит перед реальными деньгами, тупиковый баг (после 2 попыток на <code>High</code>) или редкий противоречивый разбор.</p>
+      <div class="examples">
+        <div class="ex-lbl">⚠️ Когда ВРЕДЕН</div>
+        <code>1) Длинный чат (&gt;150k токенов) — риск 5-мин таймаута</code>
+        <code>2) Простая вёрстка, деплой, быт — начинает переусложнять</code>
+        <code>3) После решения сразу переключи обратно на High / Medium!</code>
+      </div>
+    </article>
+
+    <article class="card cat-modes tier-orch" data-cat="modes" data-tags="orchestrator оркестратор helium дуэт планировщик исполнитель код рефакторинг тесты квота">
+      <div class="card-top">
+        <div class="cmd-wrap"><span class="cmd">Orchestrator</span><span class="badge-built">Neon + Helium</span></div>
+        <span class="tier-share">🟣 Умный дуэт</span>
+      </div>
+      <p class="role"><code>Neon High</code> планирует и проверяет → быстрый <code>Helium</code> делает руками</p>
+      <p class="when"><b>Когда выбирать:</b> разработка фич, рефакторинг, многофайловые правки, сборки и тесты — мозг и контроль остаются от флагмана, а рутину быстро делает лёгкий исполнитель.</p>
+      <div class="examples">
+        <div class="ex-lbl">Эффект</div>
+        <code>Быстрее чистого Neon High и ощутимо бережёт недельную квоту</code>
+      </div>
+    </article>
+
+    <div class="empty" id="empty">Ничего не найдено — попробуй другое слово (например: <b>голос</b>, <b>neon</b>, <b>врач</b>, <b>идея</b>)</div>
 
     <section class="note-box">
-      <b>💡 Полезные мелочи на заметку:</b><br>
-      • <b>Экономия квоты:</b> в бытовых, текстовых и простых чатах переключай модель на <b>Hydrogen Medium</b> — флагман <b>Neon</b> береги для кода, стратегий и сложного анализа.<br>
-      • <b>Ещё 3 редкие встроенные команды:</b> <code>/learn</code> (закрепить исправление навсегда), <code>/plugin</code> (управление плагинами), <code>/theme</code> (цвета и обои интерфейса).<br>
-      • <b>Гибридный автопилот:</b> чаты сами подсказывают нужный скилл в строке <code>→ Следующий ход:</code> — тебе не обязательно зубрить весь список.
+      <b>💡 Правило «3 скорости» (жизнь квоты ×2–2.5):</b><br>
+      • <b>Быт, меню, сайты, переписка, рутина</b> → <code>Neon Medium</code> (или <code>Low</code> / <code>Helium</code>).<br>
+      • <b>Код, сети/VPN, аналитика, сложные разборы</b> → <code>Neon High</code> или <code>Orchestrator</code>.<br>
+      • <b>Математика, высокий риск, тупиковый баг</b> → <code>Neon Extra</code> на <b>1–2 хода</b>, затем сразу обратно.<br>
+      • <b>Ещё 3 редкие встроенные команды:</b> <code>/learn</code> (закрепить правило), <code>/plugin</code> (плагины), <code>/theme</code> (цвета/обои).
     </section>
   </main>
 </div>
